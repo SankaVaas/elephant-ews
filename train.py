@@ -1,0 +1,6 @@
+from ultralytics import YOLO
+
+if __name__ == "__main__":
+    model = YOLO("yolo11n.pt")
+    model.train(data="data/data.yaml", epochs=50, imgsz=640, batch=8, workers=0)
+    model.val(split="data/test")
